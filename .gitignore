@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.claude/
+
+# Archivos locales que no son parte de la web
+respaldo_modelo_anterior/
+arrecife.html
+colab/exportar_modelo.py

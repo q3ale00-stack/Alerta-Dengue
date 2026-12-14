@@ -1,0 +1,8 @@
+# Librerías del servidor. scikit-learn debe ser la MISMA versión con la que se
+# exportó el modelo en Colab (está en modelo/info_modelo.json -> "version_sklearn").
+flask==3.1.3
+gunicorn==23.0.0
+scikit-learn==1.9.1
+pandas
+numpy
+joblib

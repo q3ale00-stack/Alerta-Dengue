@@ -1,0 +1,215 @@
+{
+ "modelo": "Mezcla de dos Random Forest (scikit-learn)",
+ "version_sklearn": "1.9.1",
+ "parametros": {
+  "n_estimators": 100,
+  "min_samples_leaf": 20,
+  "max_features": 0.4,
+  "max_depth": 14,
+  "random_state": 0
+ },
+ "variables": [
+  {
+   "id": "casos_ult1",
+   "nombre": "Casos de la última semana"
+  },
+  {
+   "id": "casos_ult4",
+   "nombre": "Casos de las últimas 4 semanas"
+  },
+  {
+   "id": "casos_ult8",
+   "nombre": "Casos de las últimas 8 semanas"
+  },
+  {
+   "id": "casos_4_antes",
+   "nombre": "Casos de las 4 semanas previas"
+  },
+  {
+   "id": "mismo_periodo_1a",
+   "nombre": "Mismas fechas, hace 1 año"
+  },
+  {
+   "id": "mismo_periodo_2a",
+   "nombre": "Mismas fechas, hace 2 años"
+  },
+  {
+   "id": "mismo_periodo_3a",
+   "nombre": "Mismas fechas, hace 3 años"
+  },
+  {
+   "id": "dep_ult4",
+   "nombre": "Casos recientes del departamento"
+  },
+  {
+   "id": "dep_4_antes",
+   "nombre": "Casos previos del departamento"
+  },
+  {
+   "id": "sen",
+   "nombre": "Semana del año (seno)"
+  },
+  {
+   "id": "cos",
+   "nombre": "Semana del año (coseno)"
+  },
+  {
+   "id": "prov_ult4",
+   "nombre": "prov_ult4"
+  },
+  {
+   "id": "nac_ult4",
+   "nombre": "nac_ult4"
+  },
+  {
+   "id": "ult2",
+   "nombre": "ult2"
+  },
+  {
+   "id": "casos_ult26",
+   "nombre": "casos_ult26"
+  },
+  {
+   "id": "casos_ult52",
+   "nombre": "casos_ult52"
+  },
+  {
+   "id": "media_hist",
+   "nombre": "media_hist"
+  },
+  {
+   "id": "c_cre2",
+   "nombre": "c_cre2"
+  },
+  {
+   "id": "c_cre4",
+   "nombre": "c_cre4"
+  },
+  {
+   "id": "d_cre2",
+   "nombre": "d_cre2"
+  },
+  {
+   "id": "d_cre4",
+   "nombre": "d_cre4"
+  },
+  {
+   "id": "p_cre2",
+   "nombre": "p_cre2"
+  },
+  {
+   "id": "p_cre4",
+   "nombre": "p_cre4"
+  },
+  {
+   "id": "n_cre2",
+   "nombre": "n_cre2"
+  },
+  {
+   "id": "n_cre4",
+   "nombre": "n_cre4"
+  },
+  {
+   "id": "c_cre_hist",
+   "nombre": "c_cre_hist"
+  },
+  {
+   "id": "d_cre_hist",
+   "nombre": "d_cre_hist"
+  },
+  {
+   "id": "n_cre_hist",
+   "nombre": "n_cre_hist"
+  }
+ ],
+ "semana_base": {
+  "anio": 2025,
+  "semana": 53
+ },
+ "filas_entrenamiento": 336150,
+ "metricas": [
+  {
+   "modelo": "Línea base (regla simple)",
+   "MAE (casos)": 16.959600779355043,
+   "RMSE (casos)": 95.44473710408775,
+   "Precisión alertas": 0.7190856241994286,
+   "Sensibilidad": 0.7678872053872053
+  },
+  {
+   "modelo": "Random Forest",
+   "MAE (casos)": 10.106528555370192,
+   "RMSE (casos)": 56.037922468614184,
+   "Precisión alertas": 0.7768912231087769,
+   "Sensibilidad": 0.8093434343434344
+  },
+  {
+   "modelo": "Random Forest anterior",
+   "MAE (casos)": 11.346625146908897,
+   "RMSE (casos)": 62.200197790230135,
+   "Precisión alertas": 0.8183524994132833,
+   "Sensibilidad": 0.7337962962962963
+  },
+  {
+   "modelo": "Gradient Boosting",
+   "MAE (casos)": 15.979195834524962,
+   "RMSE (casos)": 100.6985709306373,
+   "Precisión alertas": 0.8260095011876485,
+   "Sensibilidad": 0.7317971380471381
+  }
+ ],
+ "importancia": [
+  {
+   "variable": "Casos recientes del distrito",
+   "valor": 1.4103
+  },
+  {
+   "variable": "Situación del departamento",
+   "valor": 0.0247
+  },
+  {
+   "variable": "Situación de la provincia",
+   "valor": 0.0126
+  },
+  {
+   "variable": "Si los casos del distrito suben o bajan",
+   "valor": 0.0113
+  },
+  {
+   "variable": "Mismas fechas, años anteriores",
+   "valor": 0.011
+  },
+  {
+   "variable": "Situación del país",
+   "valor": 0.005
+  },
+  {
+   "variable": "Semana del año",
+   "valor": 0.0017
+  },
+  {
+   "variable": "Casos del distrito en el último año",
+   "valor": 0.0016
+  }
+ ],
+ "variables_log": [
+  "casos_ult1",
+  "casos_ult4",
+  "casos_ult8",
+  "casos_4_antes",
+  "mismo_periodo_1a",
+  "mismo_periodo_2a",
+  "mismo_periodo_3a",
+  "dep_ult4",
+  "dep_4_antes",
+  "prov_ult4",
+  "nac_ult4",
+  "ult2",
+  "casos_ult26",
+  "casos_ult52",
+  "media_hist"
+ ],
+ "validacion_2022_2025": {
+  "MAE_anterior": 11.41,
+  "MAE_nuevo": 10.26
+ }
+}
