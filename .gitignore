@@ -9,3 +9,6 @@ __pycache__/
 respaldo_modelo_anterior/
 arrecife.html
 colab/exportar_modelo.py
+
+# Se genera con pages/construir.py
+sitio/

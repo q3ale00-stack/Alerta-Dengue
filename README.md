@@ -39,7 +39,8 @@ alertadengue/
 ├── static/vendor/              D3 y Chart.js (incluidos, funcionan sin internet)
 ├── validacion/                 Comparación con los casos reales de enero de 2026
 ├── colab/AlertaDengue_modelo_mejorado.ipynb   El modelo explicado paso a paso (Google Colab)
-└── colab/entrenar_modelo.py    Entrena el modelo actual y actualiza modelo/ y datos/
+├── colab/entrenar_modelo.py    Entrena el modelo actual y actualiza modelo/ y datos/
+└── pages/                      Crea la versión sin servidor para GitHub Pages
 ```
 
 ---
@@ -92,6 +93,20 @@ Abre **http://localhost:5000** en el navegador. Para apagarlo, vuelve a la termi
 
 Si aparece un error al cargar `rf_dengue.joblib`, casi siempre es por la versión de scikit-learn:
 instala las librerías otra vez con `pip install -r requirements.txt`.
+
+---
+
+## Versión en GitHub Pages
+
+**https://q3ale00-stack.github.io/Alerta-Dengue/**
+
+GitHub Pages no ejecuta Python. Por eso `pages/construir.py` convierte el modelo a un archivo que lee el
+navegador, y `pages/servidor.js` hace las mismas cuentas que `app.py`. Si cambias la web, el modelo o los
+datos, vuelve a publicarla con:
+
+```bash
+python pages/construir.py --publicar
+```
 
 ---
 
