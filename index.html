@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlertaDengue Perú · pronóstico de dengue por distrito</title>
+<meta name="description" content="Pronóstico de casos de dengue para las próximas 4 semanas en 498 distritos del Perú, con recomendaciones de prevención.">
+<!-- Tipografías: Schibsted Grotesk (títulos y cifras) y Atkinson Hyperlegible Next (texto y formularios) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/estilos.css">
+</head>
+<body>
+
+<div class="app">
+<!-- ============ BARRA LATERAL: marca, menú de vistas y departamentos ============ -->
+<aside class="lateral">
+  <a class="marca" href="#inicio">
+    <!-- Logo: zancudo Aedes aegypti (abdomen rayado) dentro de una insignia con punto de alerta -->
+    <span class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <ellipse class="ala" cx="10.6" cy="6.6" rx="4.6" ry="1.7" transform="rotate(-28 10.6 6.6)"/>
+        <ellipse class="ala ala-2" cx="15" cy="6.3" rx="4" ry="1.5" transform="rotate(18 15 6.3)"/>
+        <path class="pata" d="M13.2 11.8 10.4 15.6 9.2 19.8M14.4 12.2 14 16.4 15.4 20M15.4 11.7 18 14.6 19.6 18"/>
+        <path class="abdomen" d="M5 17.4 12.6 11.2"/>
+        <circle class="cuerpo" cx="14.2" cy="10.4" r="2.1"/>
+        <circle class="cuerpo" cx="17" cy="11.9" r="1.25"/>
+        <path class="pico" d="M18 12.7 21.2 15.6"/>
+      </svg>
+      <i class="logo-alerta"></i>
+    </span>
+    <span class="marca-texto"><b>Alerta<span>Dengue</span></b><small>Vigilancia Perú</small></span>
+  </a>
+  <p class="grupo">Panel</p>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Resumen</span></a>
+    <a href="#predictor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Predictor</span></a>
+    <a href="#historico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 3"/><path d="M3 21h18"/></svg><span>Histórico</span></a>
+    <a href="#zonas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Zonas</span><em class="insignia" id="insignia-zonas"></em></a>
+    <a href="#modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg><span>Cómo funciona</span></a>
+    <a href="#prevencion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Prevención</span></a>
+  </nav>
+  <p class="grupo">Departamentos con más casos</p>
+  <ul class="deps" id="lista-deps"></ul>
+  <div class="equipo">
+    <span class="logo logo-equipo">IS</span>
+    <span><b>UNSCH · IS-544</b><small>Taller de Ing. de Sistemas</small></span>
+  </div>
+</aside>
+
+<div class="contenido">
+<!-- Cabecera: título de la vista actual y acceso rápido al predictor -->
+<header class="cabecera">
+  <div class="cabecera-titulo">
+    <h1 id="vista-titulo">Resumen</h1>
+    <p id="vista-sub">Pronóstico de dengue por distrito</p>
+  </div>
+  <span class="pastilla" id="pastilla-semana"><i></i>4 al 31 de enero de 2026</span>
+  <a class="boton" href="#predictor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Consultar distrito</a>
+</header>
+
+<main>
+<!-- ============ RESUMEN: tarjetas, mapa de riesgo y distritos con más casos ============ -->
+<section id="inicio" class="vista-inicio">
+  <div class="kpis" id="kpis"></div>
+  <div class="inicio-rejilla">
+    <figure class="portada-mapa">
+      <div class="panel-cabeza">
+        <div><h2 id="titular">Cargando el pronóstico…</h2><p>Riesgo por distrito. Toca uno para ver su pronóstico.</p></div>
+      </div>
+      <div class="mapa" id="mapa-distritos" role="img" aria-label="Mapa del Perú con el nivel de riesgo de dengue por distrito"></div>
+      <figcaption><ul class="leyenda" id="leyenda-mapa"></ul></figcaption>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </figure>
+    <div class="top-panel">
+      <div class="panel-cabeza"><div><h2>Distritos con más casos</h2><p>Esperados del <span data-periodo>4 al 31 de enero de 2026</span></p></div></div>
+      <ol class="top" id="top-distritos"></ol>
+      <a class="enlace-panel" href="#zonas">Ver todos los distritos en riesgo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREDICTOR: formulario + resultado al costado ============ -->
+<section id="predictor" class="seccion">
+  <header class="seccion-cabeza">
+    <h2>Calcula el riesgo de un distrito</h2>
+    <p>Elige un distrito y cambia los números para probar escenarios.</p>
+  </header>
+
+  <div class="predictor">
+    <form id="formulario" class="formulario" novalidate>
+      <div class="campo campo-distrito">
+        <label for="buscar-distrito">Distrito</label>
+        <input id="buscar-distrito" list="lista-distritos" autocomplete="off" placeholder="Escribe el nombre, por ejemplo Moyobamba">
+        <datalist id="lista-distritos"></datalist>
+        <p class="ayuda" id="ayuda-distrito">Busca por distrito o departamento.</p>
+      </div>
+
+      <fieldset>
+        <legend>Casos del distrito</legend>
+        <div class="campos">
+          <div class="campo"><label for="casos_ult1">Última semana<small data-rango="-1,0"></small></label><input type="number" min="0" step="1" id="casos_ult1" name="casos_ult1" inputmode="numeric"></div>
+          <div class="campo"><label for="casos_ult4">Últimas 4 semanas<small data-rango="-4,0"></small></label><input type="number" min="0" step="1" id="casos_ult4" name="casos_ult4" inputmode="numeric"></div>
+          <div class="campo"><label for="casos_ult8">Últimas 8 semanas<small data-rango="-8,0"></small></label><input type="number" min="0" step="1" id="casos_ult8" name="casos_ult8" inputmode="numeric"></div>
+          <div class="campo"><label for="casos_4_antes">4 semanas previas<small data-rango="-8,-4"></small></label><input type="number" min="0" step="1" id="casos_4_antes" name="casos_4_antes" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mismas fechas, años anteriores</legend>
+        <div class="campos">
+          <div class="campo"><label for="mismo_periodo_1a">Hace 1 año<small data-rango="-52,-48"></small></label><input type="number" min="0" step="1" id="mismo_periodo_1a" name="mismo_periodo_1a" inputmode="numeric"></div>
+          <div class="campo"><label for="mismo_periodo_2a">Hace 2 años<small data-rango="-104,-100"></small></label><input type="number" min="0" step="1" id="mismo_periodo_2a" name="mismo_periodo_2a" inputmode="numeric"></div>
+          <div class="campo"><label for="mismo_periodo_3a">Hace 3 años<small data-rango="-156,-152"></small></label><input type="number" min="0" step="1" id="mismo_periodo_3a" name="mismo_periodo_3a" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Todo el departamento</legend>
+        <div class="campos">
+          <div class="campo"><label for="dep_ult4">Últimas 4 semanas<small data-rango="-4,0"></small></label><input type="number" min="0" step="1" id="dep_ult4" name="dep_ult4" inputmode="numeric"></div>
+          <div class="campo"><label for="dep_4_antes">4 semanas previas<small data-rango="-8,-4"></small></label><input type="number" min="0" step="1" id="dep_4_antes" name="dep_4_antes" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+
+      <button type="button" class="boton-secundario" id="restablecer">Restablecer datos reales</button>
+    </form>
+
+    <!-- Resultado: queda fijo al costado mientras se llena el formulario -->
+    <aside class="resultado" id="resultado" aria-live="polite">
+      <p class="resultado-distrito" id="res-distrito">Elige un distrito</p>
+      <p class="resultado-cifra"><span id="res-casos">–</span> <span class="unidad">casos esperados</span></p>
+      <p class="resultado-periodo">del <span data-periodo>4 al 31 de enero de 2026</span></p>
+
+      <div class="riesgo" id="res-riesgo">
+        <p class="riesgo-nivel"><span class="punto"></span><span id="res-nivel">–</span></p>
+        <!-- Escala del canal endémico: dónde cae la predicción frente a lo normal del distrito -->
+        <div class="escala" aria-hidden="true">
+          <div class="escala-tramos" id="escala-tramos"></div>
+          <div class="escala-marca" id="escala-marca"></div>
+        </div>
+        <p class="escala-texto" id="res-umbral"></p>
+      </div>
+
+      <p class="resultado-comparacion" id="res-comparacion"></p>
+      <p class="resultado-accion" id="res-accion"></p>
+      <p class="error" id="res-error" role="alert" hidden></p>
+    </aside>
+    <!-- En celulares, este resumen queda fijo abajo mientras se llena el formulario -->
+    <div class="mini" id="mini" hidden aria-hidden="true">
+      <span><strong id="mini-casos">–</strong> casos esperados</span>
+      <span class="mini-nivel"><span class="punto" id="mini-punto"></span><span id="mini-nivel">–</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTÓRICO: real vs predicho ============ -->
+<section id="historico" class="seccion">
+  <header class="seccion-cabeza">
+    <h2 id="titulo-historico">El modelo anticipó el pico de 2024, aunque con una semana de retraso</h2>
+    <p>2024 y 2025: años que el modelo no vio al entrenar.</p>
+  </header>
+  <div class="grafico-panel">
+    <div class="historico-control">
+      <label for="historico-zona">Ver</label>
+      <select id="historico-zona"><option value="pais">Todo el Perú</option></select>
+    </div>
+    <div class="grafico grafico-alto"><canvas id="grafico-historico" aria-label="Gráfico de casos reales y predichos"></canvas></div>
+  </div>
+
+  <!-- Comprobación: pronóstico de enero de 2026 frente a los casos oficiales (datos/validacion_enero_2026.json) -->
+  <div class="grafico-panel validacion" id="validacion" hidden>
+    <h2>Enero de 2026: acertó dónde, pero se quedó corto en cuántos</h2>
+    <p class="nota">Pronóstico del 4 al 31 de enero frente a los casos notificados en esas fechas (semanas 1 a 4).</p>
+    <dl class="val-cifras" id="val-cifras"></dl>
+    <h3>Los 10 distritos con más casos</h3>
+    <ul class="leyenda val-leyenda"><li><i class="val-real"></i>Casos reales</li><li><i class="val-pred"></i>Predicción del modelo</li></ul>
+    <ol class="val-lista" id="val-lista"></ol>
+    <p class="nota" id="val-nota"></p>
+  </div>
+</section>
+
+<!-- ============ ZONAS: mapa por departamento + ranking de distritos ============ -->
+<section id="zonas" class="seccion">
+  <header class="seccion-cabeza">
+    <h2 id="titulo-zonas">Dónde actuar primero</h2>
+    <p>Prioridad para brigadas de fumigación y control larvario.</p>
+  </header>
+  <div class="zonas">
+    <figure class="zonas-mapa">
+      <div class="mapa mapa-chico" id="mapa-departamentos" role="img" aria-label="Mapa de casos esperados por departamento"></div>
+      <figcaption class="nota" id="nota-departamentos"></figcaption>
+    </figure>
+    <div class="ranking">
+      <table id="tabla-ranking">
+        <caption>Distritos en alarma o epidemia</caption>
+        <thead><tr><th scope="col">Distrito</th><th scope="col">Nivel</th><th scope="col" class="num">Esperados</th><th scope="col" class="num">Últ. 4 sem.</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA EL MODELO ============ -->
+<section id="modelo" class="seccion">
+  <header class="seccion-cabeza">
+    <h2>Lo que más pesa son los casos de las últimas semanas</h2>
+  </header>
+  <ol class="pasos">
+    <li><h3>Datos abiertos</h3><p>Casos del CDC-MINSA por distrito y semana, 2010–2025.</p></li>
+    <li><h3>Predicción</h3><p>Promedio de dos Random Forest de 100 árboles: casos de las 4 semanas siguientes al último dato.</p></li>
+    <li><h3>Semáforo</h3><p>Compara la predicción con lo normal del distrito en esas fechas.</p></li>
+  </ol>
+  <div class="modelo-detalle">
+    <div>
+      <h3 class="subtitulo">Qué datos usa más el modelo</h3>
+      <div id="importancia" class="importancia"></div>
+      <p class="nota">Cuánto empeora el modelo sin cada dato.</p>
+    </div>
+    <div>
+      <h3 class="subtitulo">Qué tan bien predice</h3>
+      <table id="tabla-metricas">
+        <thead><tr><th scope="col">Modelo</th><th scope="col" class="num">Error</th><th scope="col" class="num">Alertas correctas</th><th scope="col" class="num">Epidemias detectadas</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="nota">Error medio: casos de diferencia por distrito en 4 semanas.</p>
+    </div>
+  </div>
+
+  <!-- Cómo se decide el nivel: reglas fijas y dos ejemplos con datos reales (los llena app.js) -->
+  <div class="grafico-panel explica-niveles">
+    <h2>El nivel depende de lo normal en cada distrito</h2>
+    <p class="nota">No mide quién tiene más casos, sino quién tiene más de lo habitual en esas fechas. Aquí: del <span data-periodo>4 al 31 de enero de 2026</span>, frente a las mismas fechas de <span id="anios-normal">2021 a 2025</span>.</p>
+    <dl class="reglas">
+      <div class="regla-exito"><dt>Éxito</dt><dd>Menos de lo habitual, o casi ningún caso</dd></div>
+      <div class="regla-seguridad"><dt>Seguridad</dt><dd>Dentro de lo habitual</dd></div>
+      <div class="regla-alarma"><dt>Alarma</dt><dd>Más de lo habitual, desde 3 casos</dd></div>
+      <div class="regla-epidemia"><dt>Epidemia</dt><dd>Muy por encima de lo habitual, desde 5 casos</dd></div>
+    </dl>
+    <div class="ejemplos" id="ejemplos-nivel"></div>
+    <p class="nota">Epidemia: más casos de lo esperado en un lugar. Pandemia: una enfermedad que se extiende por muchos países.</p>
+  </div>
+</section>
+
+<!-- ============ PREVENCIÓN ============ -->
+<section id="prevencion" class="seccion">
+  <header class="seccion-cabeza">
+    <h2>Qué hacer según el nivel de riesgo</h2>
+    <p>El zancudo se cría en agua limpia acumulada.</p>
+  </header>
+  <div class="niveles">
+    <article class="nivel nivel-epidemia">
+      <h3>Epidemia</h3>
+      <ul>
+        <li>Con fiebre, acude al centro de salud el mismo día.</li>
+        <li>Quien tenga fiebre, que duerma con mosquitero.</li>
+        <li>Permite la fumigación y cubre agua y alimentos.</li>
+      </ul>
+    </article>
+    <article class="nivel nivel-alarma">
+      <h3>Alarma</h3>
+      <ul>
+        <li>Usa repelente en la mañana y al atardecer.</li>
+        <li>Pon mallas en puertas y ventanas.</li>
+        <li>Recibe a las brigadas de salud.</li>
+      </ul>
+    </article>
+    <article class="nivel nivel-seguridad">
+      <h3>Seguridad o éxito</h3>
+      <ul>
+        <li>Lava y tapa baldes, tinas y tanques cada semana.</li>
+        <li>Bota latas, llantas y botellas que junten agua.</li>
+        <li>Cambia el agua de floreros cada 2 o 3 días.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="signos">
+    <h3>Ve de inmediato al centro de salud si hay fiebre con:</h3>
+    <ul>
+      <li>dolor de barriga intenso o vómitos</li>
+      <li>sangrado o manchas en la piel</li>
+      <li>mucho sueño o mareo</li>
+    </ul>
+    <p>No tomes aspirina ni ibuprofeno.</p>
+  </div>
+</section>
+</main>
+
+</div>
+</div>
+
+<!-- Librerías incluidas en la carpeta static/vendor (funcionan sin internet):
+     D3 7.9 para los mapas y Chart.js 4.4 para el gráfico histórico -->
+<script src="static/vendor/d3.min.js"></script>
+<script src="static/vendor/chart.umd.min.js"></script>
+<script src="static/js/servidor.js"></script>
+<script src="static/js/app.js"></script>
+</body>
+</html>
