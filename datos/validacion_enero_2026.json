@@ -1,82 +1,82 @@
 {
  "fuente": "https://www.dge.gob.pe/portal/docs/vigilancia/sala/2026/SE04/dengue.pdf",
  "pais": {
-  "predicho": 1493,
+  "predicho": 1942,
   "real": 3535
  },
  "distritos_comparados": 151,
  "aciertos_top10": 8,
- "alertas_dadas": 16,
- "alertas_cumplidas": 14,
+ "alertas_dadas": 20,
+ "alertas_cumplidas": 16,
  "alertas_reales": 81,
- "alertas_avisadas": 14,
+ "alertas_avisadas": 16,
  "top": [
   {
    "ubigeo": "250105",
-   "predicho": 69,
+   "predicho": 90,
    "real": 193,
-   "riesgo_predicho": "Seguridad",
+   "riesgo_predicho": "Alarma",
    "riesgo_real": "Epidemia"
   },
   {
    "ubigeo": "250101",
-   "predicho": 36,
+   "predicho": 47,
    "real": 173,
    "riesgo_predicho": "Seguridad",
    "riesgo_real": "Seguridad"
   },
   {
    "ubigeo": "220101",
-   "predicho": 156,
+   "predicho": 203,
    "real": 171,
    "riesgo_predicho": "Alarma",
    "riesgo_real": "Alarma"
   },
   {
    "ubigeo": "160201",
-   "predicho": 68,
+   "predicho": 88,
    "real": 138,
    "riesgo_predicho": "Éxito",
    "riesgo_real": "Seguridad"
   },
   {
    "ubigeo": "220601",
-   "predicho": 63,
+   "predicho": 82,
    "real": 118,
    "riesgo_predicho": "Alarma",
    "riesgo_real": "Epidemia"
   },
   {
    "ubigeo": "220401",
-   "predicho": 66,
+   "predicho": 86,
    "real": 88,
    "riesgo_predicho": "Epidemia",
    "riesgo_real": "Epidemia"
   },
   {
    "ubigeo": "220201",
-   "predicho": 73,
+   "predicho": 95,
    "real": 82,
    "riesgo_predicho": "Epidemia",
    "riesgo_real": "Epidemia"
   },
   {
    "ubigeo": "240101",
-   "predicho": 14,
+   "predicho": 19,
    "real": 81,
    "riesgo_predicho": "Seguridad",
    "riesgo_real": "Epidemia"
   },
   {
    "ubigeo": "250102",
-   "predicho": 27,
+   "predicho": 35,
    "real": 72,
    "riesgo_predicho": "Alarma",
    "riesgo_real": "Epidemia"
   },
   {
    "ubigeo": "010701",
-   "predicho": 77,
+   "predicho": 100,
    "real": 70,
    "riesgo_predicho": "Epidemia",
    "riesgo_real": "Epidemia"

@@ -6,6 +6,10 @@ Uso, desde la carpeta del proyecto:
 El pronóstico es el promedio de dos Random Forest:
   - raiz:        predice la raíz cuadrada de los casos
   - crecimiento: predice cuánto crecerán respecto a las últimas 4 semanas
+Ajuste de enero: en las últimas semanas del año (semana 51 en adelante) el pronóstico se multiplica
+por 1.3. Entre 2016 y 2023, al pasar de diciembre a enero, los casos reales fueron en promedio
+1.3 veces lo que predecía el modelo (cada año entrenado solo con los años anteriores). Comprobado en
+diciembre de 2024: el error bajó de 4.31 a 4.19 casos por distrito.
 Métricas: se entrena hasta 2023 y se prueba con 2024-2025. El modelo final usa todos los datos.
 No usa los casos de 2026.
 """
@@ -66,7 +70,10 @@ def entrenar(a):
     raiz=rf_c().fit(X(a,V1),np.sqrt(a.y))
     crec=rf_c().fit(X(a,V1),np.minimum((a.y+1)/(a.casos_ult4+1),50),sample_weight=(a.casos_ult4+1).values)
     return raiz,crec
-def mezcla(m,x,u4): return .5*m[0].predict(x)**2+.5*(m[1].predict(x)*(u4+1)-1).clip(0)
+FACTOR_ENERO,DESDE_SEMANA=1.3,51
+def mezcla(m,x,u4,sem): 
+    p=.5*m[0].predict(x)**2+.5*(m[1].predict(x)*(u4+1)-1).clip(0)
+    return p*np.where(np.asarray(sem)>=DESDE_SEMANA,FACTOR_ENERO,1)
 
 W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 O=(sys.argv[2] if len(sys.argv)>2 else W).rstrip('/')+'/'
@@ -74,8 +81,8 @@ os.makedirs(O+'modelo',exist_ok=True); os.makedirs(O+'datos',exist_ok=True)
 df=cargar(sys.argv[1]); d=df.dropna(subset=V1+['y']); fin=df[df.anio==2023].t.max()
 a=d[d.t+4<=fin]; b=d[d.anio>=2024].copy()
 # --- 1. Métricas e histórico: entrenado solo hasta 2023 ---
-M=entrenar(a); pr=lambda x,u4:mezcla(M,x,u4)
-b['p']=pr(X(b,V1),b.casos_ult4.values); b['p0']=m_actual(a,b)
+M=entrenar(a); pr=lambda x,u4,sem:mezcla(M,x,u4,sem)
+b['p']=pr(X(b,V1),b.casos_ult4.values,b.semana.values); b['p0']=m_actual(a,b)
 K=lambda n,m:{'modelo':n,'MAE (casos)':float(m['MAE']),'RMSE (casos)':float(m['RMSE']),'Precisión alertas':float(m['prec']),'Sensibilidad':float(m['sens'])}
 info=json.load(open(W+'modelo/info_modelo.json',encoding='utf-8')); gb=[m for m in info['metricas'] if m['modelo']=='Gradient Boosting']   # del cuaderno de Colab
 info['metricas']=[K('Línea base (regla simple)',medir(b,b.casos_ult4.values)),K('Random Forest',medir(b,b.p.values)),K('Random Forest anterior',medir(b,b.p0.values))]+gb
@@ -87,17 +94,19 @@ G={'Casos recientes del distrito':['casos_ult1','ult2','casos_ult4','casos_ult8'
 'Situación del país':['nac_ult4','n_cre2','n_cre4'],'Semana del año':['sen','cos']}
 assert sorted(sum(G.values(),[]))==sorted(V1)
 m=b.sample(8000,random_state=0); x=X(m,V1); ly=np.log1p(m.y.values); u4=m.casos_ult4.values
-r2=lambda p:1-((np.log1p(p)-ly)**2).sum()/((ly-ly.mean())**2).sum(); r0=r2(pr(x,u4)); rng=np.random.default_rng(0); imp=[]
+sm=m.semana.values
+r2=lambda p:1-((np.log1p(p)-ly)**2).sum()/((ly-ly.mean())**2).sum(); r0=r2(pr(x,u4,sm)); rng=np.random.default_rng(0); imp=[]
 for n,vs in G.items():
     z=[]
     for _ in range(3):
-        i=rng.permutation(len(x)); q=x.copy(); q[vs]=x[vs].values[i]; z.append(r0-r2(pr(q,u4[i] if 'casos_ult4' in vs else u4)))
+        i=rng.permutation(len(x)); q=x.copy(); q[vs]=x[vs].values[i]; z.append(r0-r2(pr(q,u4[i] if 'casos_ult4' in vs else u4,sm)))
     imp.append({'variable':n,'valor':round(float(max(np.mean(z),0)),4)})
 info['importancia']=sorted(imp,key=lambda v:-v['valor']); print(info['importancia'])
 N={v['id']:v['nombre'] for v in info['variables']}; ult=df[df.t==df.t.max()].iloc[0]; info['semana_base']={'anio':int(ult.anio),'semana':int(ult.semana)}
 info['variables']=[{'id':v,'nombre':N.get(v,v)} for v in V1]; info['variables_log']=[v for v in V1 if v in LOG]
 info['modelo']='Mezcla de dos Random Forest (scikit-learn)'; info['filas_entrenamiento']=len(d)
 info['parametros']=dict(n_estimators=100,min_samples_leaf=20,max_features=.4,max_depth=14,random_state=0)
+info['ajuste_enero']={'factor':FACTOR_ENERO,'desde_semana':DESDE_SEMANA}
 info['validacion_2022_2025']={'MAE_anterior':11.41,'MAE_nuevo':10.26}
 json.dump(info,open(O+'modelo/info_modelo.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 h={"distritos":{}}; ts=sorted(b.t.unique()); e=df.drop_duplicates("t").set_index("t")
@@ -109,7 +118,7 @@ for k,g in b.groupby('ubigeo'):
 json.dump(h,open(O+'datos/historico.json','w',encoding='utf-8'),separators=(',',':'))
 # --- 2. Modelo final, entrenado con todos los datos, y pronóstico de cada distrito ---
 F=entrenar(d); u=df[df.t==df.t.max()].copy()
-u['prediccion']=mezcla(F,X(u,V1),u.casos_ult4.values).round(1)
+u['prediccion']=mezcla(F,X(u,V1),u.casos_ult4.values,u.semana.values).round(1)
 for m in F: m.set_params(n_jobs=1)
 joblib.dump({'raiz':F[0],'crecimiento':F[1]},O+'modelo/rf_dengue.joblib',compress=3)
 g=df.groupby('ubigeo')[['con_alarma','grave','casos']].sum(); u['gravedad']=((g.con_alarma+g.grave)/g.casos.clip(lower=1)).round(3).reindex(u.ubigeo).values

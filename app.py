@@ -28,6 +28,7 @@ historico = json.loads((BASE / 'datos' / 'historico.json').read_text(encoding='u
 
 VARIABLES = [v['id'] for v in info['variables']]                  # el mismo orden que en Colab
 EN_LOG = info['variables_log']                                     # las que van en logaritmo
+AJUSTE = info.get('ajuste_enero', {'factor': 1, 'desde_semana': 99})  # corrección de diciembre a enero
 # Las que se pueden cambiar en el formulario; el resto se deduce de ellas (ver completar)
 EDITABLES = ['casos_ult1', 'casos_ult4', 'casos_ult8', 'casos_4_antes', 'mismo_periodo_1a',
              'mismo_periodo_2a', 'mismo_periodo_3a', 'dep_ult4', 'dep_4_antes']
@@ -56,13 +57,15 @@ def completar(base: pd.Series, valores: dict) -> dict:
     return x
 
 
-def pronosticar(x: dict) -> float:
-    """Promedio de dos Random Forest: uno predice la raíz de los casos y otro, cuánto crecerán."""
+def pronosticar(x: dict, semana: int) -> float:
+    """Promedio de dos Random Forest: uno predice la raíz de los casos y otro, cuánto crecerán.
+    Desde la semana 51 se multiplica por el ajuste de enero (ver colab/entrenar_modelo.py)."""
     X = pd.DataFrame([x])[VARIABLES].astype(float)
     X[EN_LOG] = np.log1p(X[EN_LOG].clip(lower=0))
     nivel = modelo['raiz'].predict(X)[0] ** 2
     crecimiento = max(modelo['crecimiento'].predict(X)[0] * (x['casos_ult4'] + 1) - 1, 0)
-    return float((nivel + crecimiento) / 2)
+    factor = AJUSTE['factor'] if semana >= AJUSTE['desde_semana'] else 1
+    return float((nivel + crecimiento) / 2 * factor)
 
 
 def nivel_de_riesgo(pred: float, q1: float, q2: float, q3: float) -> str:
@@ -111,7 +114,7 @@ def predecir():
     if any(v < 0 for v in valores.values()):
         return jsonify({'error': 'Los casos no pueden ser negativos.'}), 400
 
-    pred = round(pronosticar(completar(fila, valores)), 1)
+    pred = round(pronosticar(completar(fila, valores), int(fila.semana)), 1)
     riesgo = nivel_de_riesgo(pred, fila.q1, fila.q2, fila.q3)
     return jsonify({
         'prediccion': pred,

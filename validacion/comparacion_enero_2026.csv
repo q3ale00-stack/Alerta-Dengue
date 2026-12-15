@@ -1,112 +1,112 @@
 ﻿departamento,distrito,ubigeo,predicho,real,riesgo_predicho,riesgo_real
-Ucayali,YARINACOCHA,250105,69,193,Seguridad,Epidemia
-Ucayali,CALLERIA,250101,36,173,Seguridad,Seguridad
-San Martin,MOYOBAMBA,220101,156,171,Alarma,Alarma
-Loreto,YURIMAGUAS,160201,68,138,Éxito,Seguridad
-San Martin,JUANJUI,220601,63,118,Alarma,Epidemia
-San Martin,SAPOSOA,220401,66,88,Epidemia,Epidemia
-San Martin,BELLAVISTA,220201,73,82,Epidemia,Epidemia
-Tumbes,TUMBES,240101,14,81,Seguridad,Epidemia
-Ucayali,CAMPOVERDE,250102,27,72,Alarma,Epidemia
-Amazonas,BAGUA GRANDE,010701,77,70,Epidemia,Epidemia
-Ucayali,MANANTAY,250107,8,61,Éxito,Alarma
-Ucayali,RAIMONDI,250201,32,60,Alarma,Epidemia
+Ucayali,YARINACOCHA,250105,90,193,Alarma,Epidemia
+Ucayali,CALLERIA,250101,47,173,Seguridad,Seguridad
+San Martin,MOYOBAMBA,220101,203,171,Alarma,Alarma
+Loreto,YURIMAGUAS,160201,88,138,Éxito,Seguridad
+San Martin,JUANJUI,220601,82,118,Alarma,Epidemia
+San Martin,SAPOSOA,220401,86,88,Epidemia,Epidemia
+San Martin,BELLAVISTA,220201,95,82,Epidemia,Epidemia
+Tumbes,TUMBES,240101,19,81,Seguridad,Epidemia
+Ucayali,CAMPOVERDE,250102,35,72,Alarma,Epidemia
+Amazonas,BAGUA GRANDE,010701,100,70,Epidemia,Epidemia
+Ucayali,MANANTAY,250107,10,61,Seguridad,Alarma
+Ucayali,RAIMONDI,250201,42,60,Alarma,Epidemia
 Loreto,SAN JUAN BAUTISTA,160113,2,57,Éxito,Epidemia
-Piura,SULLANA,200601,5,54,Seguridad,Epidemia
-Amazonas,NIEVA,010401,19,53,Éxito,Alarma
-San Martin,TARAPOTO,220901,27,52,Éxito,Seguridad
-Piura,PIURA,200101,2,50,Éxito,Alarma
-Ucayali,NESHUYA,250304,26,46,Epidemia,Epidemia
-San Martin,HUICUNGO,220603,15,42,Epidemia,Epidemia
-San Martin,SORITOR,220105,12,40,Epidemia,Epidemia
-Huanuco,RUPA-RUPA,100601,10,40,Éxito,Seguridad
-San Martin,LA BANDA DE SHILCAYO,220909,18,38,Éxito,Seguridad
-Cajamarca,JAEN,060801,31,36,Éxito,Éxito
+Piura,SULLANA,200601,6,54,Seguridad,Epidemia
+Amazonas,NIEVA,010401,25,53,Éxito,Alarma
+San Martin,TARAPOTO,220901,35,52,Seguridad,Seguridad
+Piura,PIURA,200101,3,50,Éxito,Alarma
+Ucayali,NESHUYA,250304,33,46,Epidemia,Epidemia
+San Martin,HUICUNGO,220603,20,42,Epidemia,Epidemia
+San Martin,SORITOR,220105,15,40,Epidemia,Epidemia
+Huanuco,RUPA-RUPA,100601,13,40,Éxito,Seguridad
+San Martin,LA BANDA DE SHILCAYO,220909,23,38,Seguridad,Seguridad
+Cajamarca,JAEN,060801,40,36,Éxito,Éxito
 Piura,CASTILLA,200104,1,35,Éxito,Seguridad
-San Martin,NUEVA CAJAMARCA,220804,24,35,Seguridad,Alarma
-Ucayali,PADRE ABAD,250301,2,33,Éxito,Epidemia
-Loreto,BARRANCA,160701,8,33,Seguridad,Seguridad
-Junin,CHANCHAMAYO,120301,26,31,Éxito,Éxito
+San Martin,NUEVA CAJAMARCA,220804,31,35,Seguridad,Alarma
+Ucayali,PADRE ABAD,250301,3,33,Éxito,Epidemia
+Loreto,BARRANCA,160701,11,33,Seguridad,Seguridad
+Junin,CHANCHAMAYO,120301,33,31,Éxito,Éxito
 Piura,VEINTISEIS DE OCTUBRE,200115,2,29,Éxito,Epidemia
-Madre de Dios,TAMBOPATA,170101,13,28,Éxito,Éxito
-Junin,SAN RAMON,120305,22,27,Éxito,Éxito
-Madre de Dios,INAMBARI,170102,22,26,Seguridad,Seguridad
+Madre de Dios,TAMBOPATA,170101,17,28,Éxito,Éxito
+Junin,SAN RAMON,120305,28,27,Éxito,Éxito
+Madre de Dios,INAMBARI,170102,28,26,Seguridad,Seguridad
 La Libertad,LA ESPERANZA,130105,0,26,Éxito,Epidemia
 La Libertad,TRUJILLO,130101,0,23,Éxito,Epidemia
-Loreto,IQUITOS,160101,2,22,Éxito,Éxito
-Junin,PERENE,120302,23,22,Seguridad,Seguridad
+Loreto,IQUITOS,160101,3,22,Éxito,Éxito
+Junin,PERENE,120302,30,22,Alarma,Seguridad
 Piura,BELLAVISTA,200602,0,21,Éxito,Epidemia
-Ucayali,CURIMANA,250303,4,21,Seguridad,Epidemia
-Loreto,BELEN,160112,1,20,Éxito,Seguridad
-Amazonas,IMAZA,010205,11,20,Éxito,Alarma
-Piura,CHULUCANAS,200401,6,18,Seguridad,Seguridad
-Huanuco,HONORIA,100903,20,18,Epidemia,Epidemia
+Ucayali,CURIMANA,250303,5,21,Seguridad,Epidemia
+Loreto,BELEN,160112,2,20,Éxito,Seguridad
+Amazonas,IMAZA,010205,14,20,Seguridad,Alarma
+Piura,CHULUCANAS,200401,8,18,Seguridad,Seguridad
+Huanuco,HONORIA,100903,26,18,Epidemia,Epidemia
 Loreto,PUNCHANA,160108,1,17,Éxito,Éxito
 Ancash,NUEVO CHIMBOTE,021809,0,17,Éxito,Epidemia
 La Libertad,EL PORVENIR,130102,0,16,Éxito,Epidemia
-Amazonas,BAGUA,010201,9,15,Éxito,Éxito
+Amazonas,BAGUA,010201,12,15,Éxito,Éxito
 Tumbes,CORRALES,240102,0,15,Éxito,Alarma
 Lima,VILLA MARIA DEL TRIUNFO,150143,0,14,Éxito,Epidemia
-Ucayali,NUEVA REQUENA,250106,4,13,Alarma,Epidemia
-Loreto,MANSERICHE,160703,8,13,Seguridad,Seguridad
-Cusco,PICHARI,080910,5,13,Éxito,Éxito
+Ucayali,NUEVA REQUENA,250106,5,13,Alarma,Epidemia
+Loreto,MANSERICHE,160703,11,13,Seguridad,Seguridad
+Cusco,PICHARI,080910,6,13,Éxito,Éxito
 La Libertad,CASCAS,131101,0,13,Éxito,Epidemia
 La Libertad,CHEPEN,130401,1,13,Seguridad,Epidemia
 Lima,SAN JUAN DE LURIGANCHO,150132,0,13,Éxito,Epidemia
-Piura,CATACAOS,200105,0,12,Éxito,Alarma
-Huanuco,CASTILLO GRANDE,100608,4,12,Éxito,Seguridad
-Junin,PICHANAQUI,120303,3,11,Éxito,Seguridad
-Cajamarca,SAN IGNACIO,060901,5,11,Éxito,Seguridad
+Piura,CATACAOS,200105,1,12,Éxito,Alarma
+Huanuco,CASTILLO GRANDE,100608,5,12,Éxito,Seguridad
+Junin,PICHANAQUI,120303,4,11,Éxito,Seguridad
+Cajamarca,SAN IGNACIO,060901,6,11,Seguridad,Seguridad
 La Libertad,CHAO,131202,0,11,Éxito,Epidemia
 Lima,VILLA EL SALVADOR,150142,0,11,Éxito,Epidemia
 Loreto,LAGUNAS,160206,1,10,Éxito,Éxito
-Loreto,NAUTA,160301,2,10,Éxito,Alarma
+Loreto,NAUTA,160301,2,10,Seguridad,Alarma
 Tumbes,ZORRITOS,240201,0,10,Éxito,Epidemia
-Ayacucho,AYNA,050503,5,10,Seguridad,Seguridad
+Ayacucho,AYNA,050503,6,10,Seguridad,Seguridad
 Lima,LURIGANCHO,150118,0,10,Éxito,Epidemia
 Callao,CALLAO,070101,0,10,Éxito,Epidemia
 Ica,ICA,110101,0,9,Éxito,Seguridad
 Huanuco,DANIEL ALOMIA ROBLES,100602,1,9,Seguridad,Epidemia
-Cajamarca,NAMBALLE,060905,2,9,Seguridad,Epidemia
+Cajamarca,NAMBALLE,060905,3,9,Seguridad,Epidemia
 La Libertad,PACANGA,130402,0,9,Éxito,Epidemia
 La Libertad,VIRU,131201,0,9,Éxito,Epidemia
-Junin,SATIPO,120601,5,8,Éxito,Éxito
+Junin,SATIPO,120601,6,8,Éxito,Éxito
 Madre de Dios,LAS PIEDRAS,170103,2,8,Éxito,Seguridad
-Cusco,UNION ASHANINKA,080918,10,8,Epidemia,Epidemia
+Cusco,UNION ASHANINKA,080918,13,8,Epidemia,Epidemia
 Lambayeque,PIMENTEL,140112,0,8,Éxito,Epidemia
 Lambayeque,PATAPO,140117,0,8,Éxito,Epidemia
 La Libertad,MOCHE,130107,0,8,Éxito,Epidemia
 Tumbes,ZARUMILLA,240301,0,8,Éxito,Epidemia
 Ayacucho,LLOCHEGUA,050408,0,8,Éxito,Alarma
 Piura,PAITA,200501,0,7,Éxito,Alarma
-Cusco,KIMBIRI,080907,6,7,Seguridad,Seguridad
-Lambayeque,OLMOS,140308,1,7,Éxito,Epidemia
+Cusco,KIMBIRI,080907,7,7,Seguridad,Seguridad
+Lambayeque,OLMOS,140308,1,7,Seguridad,Epidemia
 Lambayeque,CHICLAYO,140101,1,7,Éxito,Alarma
 Tumbes,SAN JUAN DE LA VIRGEN,240106,1,7,Éxito,Seguridad
-Pasco,CONSTITUCION,190308,3,7,Seguridad,Seguridad
+Pasco,CONSTITUCION,190308,4,7,Seguridad,Seguridad
 Callao,VENTANILLA,070106,0,7,Éxito,Epidemia
 Piura,PARIÑAS,200701,0,6,Éxito,Epidemia
-Junin,RIO NEGRO,120607,4,6,Éxito,Éxito
+Junin,RIO NEGRO,120607,6,6,Éxito,Éxito
 Madre de Dios,TAHUAMANU,170303,0,6,Éxito,Epidemia
-Cusco,SANTA ANA,080901,1,6,Éxito,Éxito
+Cusco,SANTA ANA,080901,2,6,Éxito,Éxito
 Lambayeque,FERREÑAFE,140201,1,6,Éxito,Alarma
-Amazonas,COPALLIN,010203,8,6,Seguridad,Seguridad
-Tumbes,SAN JACINTO,240105,1,6,Éxito,Epidemia
-Pasco,PUERTO BERMUDEZ,190306,26,6,Epidemia,Seguridad
+Amazonas,COPALLIN,010203,10,6,Seguridad,Seguridad
+Tumbes,SAN JACINTO,240105,1,6,Seguridad,Epidemia
+Pasco,PUERTO BERMUDEZ,190306,34,6,Epidemia,Seguridad
 Huanuco,JOSE CRESPO Y CASTILLO,100604,0,5,Éxito,Alarma
-Amazonas,ARAMANGO,010202,1,5,Éxito,Epidemia
+Amazonas,ARAMANGO,010202,1,5,Seguridad,Epidemia
 Tumbes,LA CRUZ,240103,0,5,Éxito,Epidemia
 Tumbes,PAMPAS DE HOSPITAL,240104,2,5,Éxito,Alarma
 Tumbes,AGUAS VERDES,240302,0,5,Éxito,Epidemia
-Lima,COMAS,150110,1,5,Éxito,Epidemia
-Lima,LIMA,150101,1,5,Éxito,Epidemia
+Lima,COMAS,150110,1,5,Seguridad,Epidemia
+Lima,LIMA,150101,1,5,Seguridad,Epidemia
 Callao,MI PERU,070107,0,5,Éxito,Epidemia
 Ica,CHINCHA ALTA,110201,0,4,Éxito,Alarma
 Ica,SALAS,110108,0,4,Éxito,Alarma
 Ica,PARCONA,110106,0,4,Éxito,Alarma
 Huanuco,PUERTO INCA,100901,2,4,Éxito,Éxito
 Junin,PANGOA,120606,2,4,Éxito,Éxito
-Lambayeque,JAYANCA,140304,2,4,Seguridad,Alarma
+Lambayeque,JAYANCA,140304,3,4,Alarma,Alarma
 Lambayeque,POMALCA,140118,0,4,Éxito,Alarma
 Lambayeque,MANUEL ANTONIO MESONES MURO,140204,0,4,Éxito,Alarma
 Lambayeque,TUMAN,140120,0,4,Éxito,Seguridad
@@ -121,12 +121,12 @@ Ancash,SANTA,021808,0,3,Éxito,Alarma
 Lima,SAN BORJA,150130,0,3,Éxito,Alarma
 Huanuco,HUANUCO,100101,0,2,Éxito,Seguridad
 Huanuco,TOURNAVISTA,100904,0,2,Éxito,Seguridad
-Junin,MAZAMARI,120604,3,2,Éxito,Éxito
+Junin,MAZAMARI,120604,4,2,Éxito,Éxito
 Junin,RIO TAMBO,120608,2,2,Éxito,Éxito
-Madre de Dios,MADRE DE DIOS,170203,7,2,Epidemia,Seguridad
+Madre de Dios,MADRE DE DIOS,170203,9,2,Epidemia,Seguridad
 Cusco,CIELO PUNCO,080916,0,2,Éxito,Seguridad
 Cajamarca,BELLAVISTA,060802,1,2,Éxito,Éxito
-Amazonas,CAJARURO,010702,7,2,Seguridad,Éxito
+Amazonas,CAJARURO,010702,9,2,Alarma,Éxito
 Ayacucho,SANTA ROSA,050507,0,2,Éxito,Éxito
 Ancash,CASMA,020801,0,2,Éxito,Seguridad
 Ancash,NEPEÑA,021806,0,2,Éxito,Seguridad
@@ -137,10 +137,10 @@ Ica,TUPAC AMARU INCA,110508,0,1,Éxito,Seguridad
 Madre de Dios,IBERIA,170302,0,1,Éxito,Éxito
 Madre de Dios,HUEPETUHE,170204,0,1,Éxito,Seguridad
 Cusco,ECHARATE,080902,0,1,Éxito,Éxito
-Cajamarca,CHIRINOS,060902,0,1,Éxito,Seguridad
+Cajamarca,CHIRINOS,060902,1,1,Éxito,Seguridad
 Cajamarca,LA COIPA,060904,0,1,Éxito,Seguridad
 Ayacucho,SAMUGARI,050509,0,1,Éxito,Éxito
-Pasco,VILLA RICA,190307,1,1,Seguridad,Seguridad
+Pasco,VILLA RICA,190307,2,1,Seguridad,Seguridad
 Pasco,OXAPAMPA,190301,0,1,Éxito,Seguridad
 Ancash,MORO,021805,0,1,Éxito,Seguridad
 Ancash,BUENA VISTA ALTA,020802,0,1,Éxito,Seguridad
