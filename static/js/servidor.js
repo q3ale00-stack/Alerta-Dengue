@@ -90,7 +90,9 @@
     const X = Float32Array.from(variables, v => enLog.has(v) ? Math.log1p(Math.max(x[v], 0)) : x[v]);
     const nivel = bosque(m, 'raiz', X) ** 2;
     const crecimiento = Math.max(bosque(m, 'crecimiento', X) * (x.casos_ult4 + 1) - 1, 0);
-    const pred = Number(((nivel + crecimiento) / 2).toFixed(1));
+    const ajuste = info.ajuste_enero ?? { factor: 1, desde_semana: 99 };   // corrección de diciembre a enero
+    const factor = fila.semana >= ajuste.desde_semana ? ajuste.factor : 1;
+    const pred = Number(((nivel + crecimiento) / 2 * factor).toFixed(1));
     return responder({
       prediccion: pred,
       riesgo: nivelDeRiesgo(pred, fila.q1, fila.q2, fila.q3),
